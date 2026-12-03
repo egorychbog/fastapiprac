@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 
-# Создание приложения
+
 app = FastAPI(
     title="FastAPIPractice",
     description="First FastAPI application",
@@ -16,20 +16,20 @@ app = FastAPI(
 )
 
 
-# Загрузка данных из JSON
+
 DATA_FILE = Path(__file__).with_name("data.json")
 
 with open(DATA_FILE, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 
-# Сохранение данных в JSON
+
 def save_data():
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
 
-# Модель книги
+
 class Book(BaseModel):
     id: int
     title: str
@@ -40,13 +40,13 @@ class Book(BaseModel):
     in_stock: bool
 
 
-# 1. Получение всех книг
+
 @app.get("/books", response_model=list[Book])
 async def get_books():
     return data["books"]
 
 
-# 2. Получение книги по ID
+
 @app.get("/books/{book_id}", response_model=Book)
 async def get_book(book_id: int):
     for book in data["books"]:
@@ -56,7 +56,7 @@ async def get_book(book_id: int):
     raise HTTPException(status_code=404, detail="Книга не найдена")
 
 
-# 3. Добавление новой книги
+
 @app.post("/books", response_model=Book)
 async def add_book(book: Book):
 
@@ -70,7 +70,7 @@ async def add_book(book: Book):
     return book
 
 
-# 4. Удаление книги по ID
+
 @app.delete("/books/{book_id}")
 async def delete_book(book_id: int):
 
@@ -83,7 +83,7 @@ async def delete_book(book_id: int):
     raise HTTPException(status_code=404, detail="Книга не найдена")
 
 
-# 5. Обновление книги по ID
+
 @app.put("/books/{book_id}", response_model=Book)
 async def update_book(book_id: int, updated_book: Book):
 
@@ -101,6 +101,6 @@ async def update_book(book_id: int, updated_book: Book):
     raise HTTPException(status_code=404, detail="Книга не найдена")
 
 
-# Запуск приложения
+
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
