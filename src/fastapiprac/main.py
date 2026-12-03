@@ -1,11 +1,9 @@
-
 import json
 import uvicorn
 
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-
 
 
 app = FastAPI(
@@ -29,7 +27,6 @@ def save_data():
         json.dump(data, f, ensure_ascii=False, indent=4)
 
 
-
 class Book(BaseModel):
     id: int
     title: str
@@ -40,11 +37,9 @@ class Book(BaseModel):
     in_stock: bool
 
 
-
 @app.get("/books", response_model=list[Book])
 async def get_books():
     return data["books"]
-
 
 
 @app.get("/books/{book_id}", response_model=Book)
@@ -54,7 +49,6 @@ async def get_book(book_id: int):
             return book
 
     raise HTTPException(status_code=404, detail="Книга не найдена")
-
 
 
 @app.post("/books", response_model=Book)
@@ -69,8 +63,6 @@ async def add_book(book: Book):
 
     return book
 
-
-
 @app.delete("/books/{book_id}")
 async def delete_book(book_id: int):
 
@@ -81,8 +73,6 @@ async def delete_book(book_id: int):
             return {"message": "Книга удалена"}
 
     raise HTTPException(status_code=404, detail="Книга не найдена")
-
-
 
 @app.put("/books/{book_id}", response_model=Book)
 async def update_book(book_id: int, updated_book: Book):
@@ -99,8 +89,6 @@ async def update_book(book_id: int, updated_book: Book):
             return updated_data
 
     raise HTTPException(status_code=404, detail="Книга не найдена")
-
-
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
